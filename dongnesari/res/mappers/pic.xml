@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="pic">
+
+    <select id="selectPicDirByPicOrder" parameterType="int" resultType="com.dongnesari.comm.pic.vo.PictureVO">
+        SELECT
+            PIC_DIR AS picDir,
+            PIC_ORDER AS picOrder,      
+            PIC_BUNDLE_ID AS picBundleId 
+         FROM
+            PICTURE
+        WHERE
+            PIC_ORDER = #{picOrder}
+    </select>
+
+	<!-- 사진 묶음에서 가장 먼저 업로드된 사진 1장을 가져옴. -->
+    <select id="selectFirstPictureInBundle" parameterType="String" resultType="com.dongnesari.comm.pic.vo.PictureVO">
+        SELECT
+            PIC_DIR AS picDir,
+            PIC_ORDER AS picOrder,
+            PIC_BUNDLE_ID AS picBundleId
+        FROM
+            PICTURE
+        WHERE
+            PIC_BUNDLE_ID = #{picBundleId}
+        ORDER BY
+            PIC_ORDER ASC, PIC_ID ASC   FETCH NEXT 1 ROW ONLY
+    </select>
+    
+    <select id="selectImagesByBundle" parameterType="Integer" resultType="pictureVO">
+    	SELECT *
+    	FROM picture
+    	WHERE pic_bundle_id = #{picBundleId}
+    </select>
+    
+    <!-- insertPictureAndGetOrder 매퍼가 이 위치에 있었습니다. -->
+    <insert id="insertPictureAndGetOrder" parameterType="com.dongnesari.comm.file.dto.PictureDTO" useGeneratedKeys="true" keyProperty="picOrder">
+        <selectKey keyProperty="picOrder" resultType="int" order="BEFORE">
+            SELECT PICTURE_SEQ.NEXTVAL FROM DUAL  <!-- PICTURE_SEQ 시퀀스 이름 사용 -->
+        </selectKey>
+
+        INSERT INTO PICTURE (
+            PIC_ORDER,     
+            PIC_BUNDLE_ID,
+            PIC_DIR
+        ) VALUES (
+            #{picOrder},   
+            #{picBundleId},
+            #{picDir}
+        )
+    </insert>
+    
+    <!-- 이진 데이터로 DB에 사진 직접 저장 -->
+    <insert id="insertPrivatePicture" parameterType="PicturePrivateDTO">
+	    INSERT INTO picture_private (
+	        pic_private_id,
+	        pic_order,
+	        pic_data
+	    ) VALUES (
+	        picture_private_seq.NEXTVAL,
+	        #{picOrder},
+	        #{picData, jdbcType=BLOB}
+	    )
+	</insert>
+	
+	<select id="selectPicturePrivateBlob" parameterType="int" resultType="Byte[]">
+	    SELECT pic_data FROM picture_private WHERE pic_order = #{picOrder}
+	</select>
+
+</mapper>

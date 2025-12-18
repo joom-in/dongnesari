@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace = "post">
+
+	<!-- 존재하는 글번호인지 확인 -->
+	<select id="isExistPost" parameterType="int" resultType="int">
+		SELECT COUNT(*)
+		FROM post
+		WHERE post_id = #{postId}
+	</select>
+
+	<!-- 글쓰기  -->
+	<insert id="insertPost" parameterType="postVO">
+	<!-- 1. 먼저 시퀀스를 조회해서 postId 필드에 주입 -->
+	<selectKey keyProperty="postId" resultType="int" order="BEFORE">
+		SELECT post_seq.NEXTVAL FROM dual
+	</selectKey>	
+		<!-- 2. 그 값을 INSERT에 사용 -->
+		INSERT INTO post (
+		    post_id, mem_id, category_id,
+		    post_title, content, create_at,
+		    post_stat, pic_bundle_id, coord_id,
+		    version_now, district
+		)
+		VALUES (
+		    #{postId}, #{memId}, #{categoryId},
+		    #{postTitle}, #{content}, SYSDATE,
+		    NVL(#{postStat}, 'ACTIVE'),
+		    #{picBundleId}, #{coordId},
+		    1, #{district}
+		)
+	</insert>
+
+	<!-- 글 상세 -->
+	<select id="getPostDetailById" parameterType="int" resultType="postDetailDTO">
+		SELECT gb.board_id, gb.board_name,
+		gc.category_id, gc.category_name,
+		p.post_id, p.post_title, p.content,
+		cd.coord_id, cd.lati, cd.longi,
+		m.mem_id, m.login_id, m.nickname,
+		p.pic_bundle_id, p.video_link,
+		p.create_at, p.post_stat,
+		p.version_now,
+		ps.like_cnt, ps.reply_cnt, ps.view_cnt, ps.scrap_cnt
+		FROM post p
+		JOIN post_stat ps ON p.post_id = ps.post_id
+		JOIN gen_category gc ON p.category_id = gc.category_id
+		JOIN general_board gb ON gc.board_id = gb.board_id
+		JOIN member m ON p.mem_id = m.mem_id
+		LEFT JOIN coordinate cd ON p.coord_id = cd.coord_id
+		WHERE p.post_id = #{postId}
+	</select>
+	
+	<select id="getNoticeByNoticeId" parameterType="int" resultType="noticeWriteRequestDTO">
+		SELECT *
+		FROM notice
+		WHERE notice_id = #{noticeId}
+	</select>
+	
+	<select id="getNoticesByBoardId" parameterType="int" resultType="noticeVO">
+		select *
+		from notice
+		where gen_board_id = #{boardId}
+		and is_using = 'Y'
+	</select>
+	
+	<!-- 글 리스트 -->
+	<select id="getAllPosts" resultType="postVO">
+		SELECT
+			p.post_id, p.post_title,			p.content,			p.mem_id,
+			m.login_id,			m.nickname,			p.category_id,
+			p.create_at,			p.post_stat,			p.version_now,
+			ps.view_cnt,			ps.like_cnt,			ps.reply_cnt,
+			ps.scrap_cnt		FROM post p
+		JOIN member m ON p.mem_id = m.mem_id
+		LEFT JOIN post_stat ps ON p.post_id=ps.post_id <!-- post_stat테이블과 조인 -->
+		WHERE p.post_stat = 'ACTIVE'
+		ORDER BY p.create_at DESC	
+	</select>
+	
+	<!-- 초기 insert용 -->
+	<insert id="insertPostStat">
+		INSERT INTO post_stat (post_id, view_cnt, reply_cnt, like_cnt, scrap_cnt)
+		VALUES (#{postId}, 0, 0, 0, 0)
+	</insert>
+	
+	<!-- 시설신고글 초기 insert용, progress 컬럼은 기본값이 'UNREAD' -->
+	<insert id="insertReportData">
+		INSERT INTO post_report (post_id, report_category_id)
+		VALUES (#{postId}, #{rptCategoryId})
+	</insert>
+	
+	<!-- 조회수 카운트 -->
+	<update id="increaseViewCnt" parameterType="Integer">
+		UPDATE post_stat
+		SET view_cnt = view_cnt + 1
+		WHERE post_id = #{postId}
+	</update>
+	
+	<!-- 글 논리적 삭제 -->
+	<update id="deletePost" parameterType="Integer">
+		UPDATE post
+		SET post_stat = 'DELETE'
+		WHERE post_id = #{postId}
+	</update>
+
+	<update id="updatePost" parameterType="postReWriteRequestDTO">
+		UPDATE post
+		<set>
+			post_title = #{postTitle},
+			content = #{content},
+			category_id = #{categoryId},
+			coord_id = #{coordId},
+			version_now = version_now + 1
+			<if test="picBundleId != null">
+				, pic_bundle_id = #{picBundleId}
+			</if>
+		</set>
+		WHERE post_id = #{postId}
+		AND post_stat = 'ACTIVE'
+	</update>
+	
+	<update id="changePostStat" parameterType="postVO">
+		UPDATE post
+		SET post_stat = #{postStat}
+		WHERE post_id = #{postId}
+	</update>
+	
+	<!-- 수정 시 이전 데이터 백업 -->
+	<insert id="insertPostHistory">
+		INSERT INTO post_history(
+			version, post_id, mem_id,
+			board_name, category_name, post_title,
+			content, create_at, used_at,
+			pic_bundle_id, video_link, coord_id
+		)
+		SELECT
+			p.version_now, p.post_id, p.mem_id,
+			gb.board_name, gc.category_name, p.post_title,
+			p.content, p.create_at, SYSDATE,
+			p.pic_bundle_id, p.video_link, p.coord_id
+		FROM post p
+		LEFT JOIN gen_category gc ON p.category_id = gc.category_id
+		LEFT JOIN general_board gb	ON gc.board_id = gb.board_id
+		WHERE p.post_id = #{postId}
+		AND p.post_stat = 'ACTIVE'
+	</insert>
+	
+	<!-- 게시글 수치 가져오기 -->
+	<select id="getPostStatByPostId" parameterType="Integer" resultType="postStatVO">
+		SELECT *
+		FROM post_stat
+		WHERE post_id = #{postId}
+	</select>
+
+</mapper>

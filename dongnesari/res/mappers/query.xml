@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="query">
+
+	<insert id="insertQuery" parameterType="queryVO">
+		<selectKey resultType="int" keyProperty="queryId" order="BEFORE">
+			SELECT member_seq.NEXTVAL FROM dual
+		</selectKey>
+		INSERT INTO query (query_id, category_id, mem_id, pic_bundle_id, create_at, delete_stat)
+		VALUES (#{queryId}, #{categoryId}, #{memId}, #{picBundleId}, SYSDATE, 'N')
+	</insert>
+
+	<insert id="insertReport" parameterType="reportVO">
+		INSERT INTO query_report (query_id, target_type, target_info, reason, progress)
+		VALUES (#{queryId}, #{targetType}, #{targetInfo}, #{reason}, 'UNREAD')
+	</insert>
+	
+	<select id="getReportRabelList" resultType="reportLabelResponseDTO">
+		SELECT
+		    q.query_id as query_id,
+		    qr.target_type as target_type,
+		    null as reported_mem_id,
+		    null as reported_nickname,
+		    qr.target_info as target_info,
+		    null as target_summary,
+		    q.mem_id as reporter_mem_id,
+		    m.login_id as reporter_login_id,
+		    m.nickname as reporter_nickname,
+		    q.create_at as create_at,
+		    qr.progress as progress
+		FROM QUERY q
+		JOIN QUERY_REPORT qr ON q.QUERY_ID = qr.query_id
+		JOIN member m ON q.mem_id = m.mem_id
+	</select>
+	
+	<select id="getReportListById" parameterType="String" resultType="reportDetailDTO">
+		SELECT q.*, qr.target_type, qr.target_info, qr.reason, qr.progress
+		FROM query q
+		JOIN query_report qr ON q.query_id = qr.query_id
+		WHERE q.mem_id = #{memId}
+		ORDER BY q.query_id DESC
+	</select>
+	
+	<select id="getReportListAll" resultType="reportDetailDTO">
+		SELECT q.*, qr.target_type, qr.target_info, qr.reason, qr.progress
+		FROM query q
+		JOIN query_report qr ON q.query_id = qr.query_id
+		ORDER BY q.query_id DESC
+	</select>
+	
+	<select id="getReportDetailByQueryId" parameterType="int" resultType="reportDetailDTO">
+		SELECT q.*, qr.target_type, qr.target_info, qr.reason, qr.progress, m.nickname
+		FROM query q
+		JOIN query_report qr ON q.query_id = qr.query_id
+        JOIN member m ON q.mem_id = m.mem_id
+		WHERE q.query_id = #{queryId}
+	</select>
+	
+	<delete id="deleteReportById" parameterType="int">
+		DELETE 
+		FROM query_report
+		WHERE query_id = #{queryId}
+	</delete>
+	
+	<delete id="deleteQueryById" parameterType="int">
+		DELETE 
+		FROM query
+		WHERE query_id = #{queryId}
+	</delete>
+	
+	<update id="replyToReport" parameterType="reportAnswerDTO">
+		UPDATE query_report
+		SET progress = #{action},
+		reply = #{reply}
+		WHERE query_id = #{queryId}
+	</update>
+	
+</mapper>

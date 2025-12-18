@@ -1,0 +1,597 @@
+@charset "UTF-8";
+
+/* register.css - 미니멀 스타일 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: white;
+    color: #1a1a1a;
+    line-height: 1.6;
+    padding-top: 120px;
+    padding-bottom: 60px;
+}
+
+main {
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+.register-container {
+    background: transparent;
+}
+
+.register-header {
+    text-align: center;
+    margin-bottom: 48px;
+}
+
+.register-header h1 {
+    font-size: 32px;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin-bottom: 16px;
+}
+
+.register-header p {
+    font-size: 16px;
+    color: #6b7280;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+
+/* 단계 표시 */
+.register-header p::before {
+    content: "i";
+    background: #1a1a1a;
+    color: white;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.register-header p span:first-child {
+    color: #9ca3af;
+}
+
+.register-header p span:nth-child(2) {
+    color: #1a1a1a;
+    font-weight: 600;
+}
+
+.register-header p span:last-child {
+    color: #9ca3af;
+}
+
+.register-form {
+    padding: 0;
+}
+
+.form-row {
+    margin-bottom: 32px;
+}
+
+.form-group {
+    display: block;
+}
+
+.form-label {
+    display: block;
+    font-weight: 600;
+    font-size: 16px;
+    color: #1a1a1a;
+    margin-bottom: 12px;
+}
+
+.form-input-wrapper {
+    width: 100%;
+}
+
+.form-control {
+    width: 100%;
+    padding: 16px 0;
+    border: none;
+    border-bottom: 1px solid #e5e7eb;
+    border-radius: 0;
+    font-size: 16px;
+    font-weight: 400;
+    background: transparent;
+    transition: all 0.2s ease;
+    outline: none;
+}
+
+.form-control:focus {
+    border-bottom-color: #1a1a1a;
+    background: transparent;
+}
+
+.form-control:hover:not(:focus) {
+    border-bottom-color: #9ca3af;
+}
+
+.form-control::placeholder {
+    color: #9ca3af;
+    font-size: 15px;
+}
+
+/* 부트스트랩 클래스와 호환성을 위한 스타일 */
+.form-control.is-valid {
+    border-bottom-color: #10b981;
+}
+
+.form-control.is-invalid {
+    border-bottom-color: #ef4444;
+}
+
+.form-text {
+    margin-top: 8px;
+    font-size: 13px;
+    color: #6b7280;
+    line-height: 1.4;
+}
+
+/* 입력폼 필수조건에 * 달기 */
+.form-label::after {
+    content: " *";
+    color: #dc3545;
+}
+
+.form-label.optional::after {
+    content: "";
+}
+
+/* 이메일 입력 그룹 */
+.email-input-group {
+    display: flex;
+    gap: 0;
+    align-items: flex-end;
+    border-bottom: 1px solid #e5e7eb;
+    padding-bottom: 0;
+    transition: border-color 0.2s ease;
+}
+
+.email-input-group:focus-within {
+    border-bottom-color: #1a1a1a;
+}
+
+.email-input-group .form-control {
+    border-bottom: none;
+    flex: 1;
+    padding-right: 12px;
+}
+
+.email-input-group::after {
+    content: "@";
+    color: #6b7280;
+    font-size: 16px;
+    margin: 0 8px;
+    padding-bottom: 16px;
+}
+
+.email-domain-select {
+    border: none;
+    background: transparent;
+    color: #6b7280;
+    font-size: 16px;
+    outline: none;
+    cursor: pointer;
+    padding-bottom: 16px;
+    min-width: 120px;
+}
+
+.email-domain-select:focus {
+    color: #1a1a1a;
+}
+
+/* 버튼 스타일 */
+.btn {
+    padding: 16px 24px;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    outline: none;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    background: white;
+    color: #374151;
+}
+
+.btn:hover {
+    border-color: #9ca3af;
+    background: #f9fafb;
+}
+
+.btn-primary {
+    background: #1a1a1a;
+    color: white;
+    border-color: #1a1a1a;
+}
+
+.btn-primary:hover:not(:disabled) {
+    background: #374151;
+    border-color: #374151;
+}
+
+.btn-primary:disabled {
+    background: #e5e7eb;
+    color: #9ca3af;
+    border-color: #e5e7eb;
+    cursor: not-allowed;
+}
+
+.btn-secondary {
+    background: white;
+    color: #374151;
+    border: 1px solid #e5e7eb;
+}
+
+.btn-secondary:hover {
+    background: #f9fafb;
+    border-color: #9ca3af;
+}
+
+/* 특별한 입력 그룹들 */
+.input-group {
+    display: flex;
+    gap: 12px;
+    align-items: flex-end;
+}
+
+.input-group .form-control {
+    flex: 1;
+}
+
+.input-group .btn {
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+
+/* 우편번호 섹션 */
+.address-section .form-row:first-child .input-group {
+    align-items: flex-end;
+}
+
+.address-section .form-row:first-child .form-control {
+    max-width: 200px;
+}
+
+/* 이메일 인증 섹션 */
+.verification-section {
+    margin-top: 20px;
+    padding: 20px;
+    background: #f8f9fa;
+    border-radius: 8px;
+    border: 1px solid #e9ecef;
+}
+
+/* 부트스트랩 collapse 클래스 호환 */
+.collapse {
+    display: none;
+}
+
+.collapse.show {
+    display: block;
+    animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.timer-display {
+    font-weight: 600;
+    color: #ef4444;
+    font-size: 14px;
+    padding-bottom: 16px;
+    min-width: 60px;
+    text-align: center;
+}
+
+/* 로딩 스피너 */
+.spinner {
+    width: 16px;
+    height: 16px;
+    border: 2px solid #e5e7eb;
+    border-top: 2px solid #1a1a1a;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin-left: 8px;
+}
+
+.visually-hidden {
+    display: none !important;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.register-submit {
+    width: 300px;
+    padding: 18px;
+    font-size: 16px;
+    font-weight: 600;
+    margin: 40px auto 0;
+    border-radius: 8px;
+    background: #e5e7eb;
+    color: #9ca3af;
+    cursor: not-allowed;
+    transition: all 0.3s ease;
+    border: none;
+    display: block;
+}
+
+.register-submit:not(:disabled) {
+    background: #ff6f00;  /* f를 0으로 수정 */
+    color: white;
+    cursor: pointer;
+}
+
+.register-submit:not(:disabled):hover {
+    background: #e65100;  /* 당근마켓 호버 색상으로 변경 */
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(255, 111, 0, 0.3);  /* 그림자도 당근색으로 */
+}
+
+.register-submit.shiny {
+    background: linear-gradient(135deg, #ff6f00, #ff8f00) !important;
+    /* box-shadow: 0 4px 16px rgba(255, 111, 0, 0.4) !important; */
+    transition: all 0.3s ease !important;
+}
+
+/* 부트스트랩 호환 클래스 */
+.d-none {
+    display: none !important;
+}
+
+/* 성별 선택 */
+.gender-options {
+    display: flex;
+    gap: 16px;
+    margin-top: 12px;
+}
+
+.gender-option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+}
+
+.gender-option input[type="radio"] {
+    width: 16px;
+    height: 16px;
+    accent-color: #1a1a1a;
+}
+
+.gender-option label {
+    font-size: 14px;
+    color: #374151;
+    cursor: pointer;
+    margin: 0;
+}
+
+/* 반응형 */
+@media (max-width: 768px) {
+    body {
+        padding-top: 100px;
+    }
+    
+    main {
+        padding: 0 20px;
+        max-width: 100%;
+    }
+    
+    .register-header h1 {
+        font-size: 28px;
+    }
+    
+    .input-group {
+        flex-direction: column;
+        gap: 16px;
+        align-items: stretch;
+    }
+    
+    .address-section .form-row:first-child .input-group {
+        flex-direction: row;
+        align-items: flex-end;
+        gap: 12px;
+    }
+    
+    .address-section .form-row:first-child .form-control {
+        max-width: none;
+        flex: 1;
+    }
+    
+    .email-input-group {
+        flex-direction: column;
+        align-items: stretch;
+        border-bottom: none;
+    }
+    
+    .email-input-group .form-control {
+        border-bottom: 1px solid #e5e7eb;
+        padding-right: 0;
+    }
+    
+    .email-input-group::after {
+        display: none;
+    }
+    
+    .email-domain-select {
+        border-bottom: 1px solid #e5e7eb;
+        margin-top: 8px;
+        padding-bottom: 16px;
+    }
+}
+
+/* 접근성 */
+.btn:focus-visible,
+.form-control:focus-visible {
+    outline: 2px solid #1a1a1a;
+    outline-offset: 2px;
+}
+
+/* 단계 진행 표시 개선 */
+.progress-steps {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.progress-step {
+    color: #d1d5db;
+    font-size: 14px;
+}
+
+.progress-step.active {
+    color: #1a1a1a;
+    font-weight: 600;
+}
+
+.progress-step.completed {
+    color: #9ca3af;
+}
+
+.step-separator {
+    color: #d1d5db;
+    font-size: 12px;
+}
+
+/* 모든 버튼의 일관된 border-radius 적용 */
+.btn,
+#email-btn,
+#zipcode-search,
+#code-btn {
+    border-radius: 8px !important;
+}
+
+/* input-group 내부 버튼들도 동일하게 적용 */
+.input-group .btn {
+    border-radius: 8px !important;
+}
+
+/* 모든 요소 통일된 border-radius 적용 */
+.form-control,
+.btn,
+#email-btn,
+#zipcode-search,
+#code-btn {
+    border-radius: 8px !important;
+}
+
+/* input-group 내부에서도 각 요소가 독립적으로 둥글게 */
+.input-group .form-control,
+.input-group .btn {
+    border-radius: 8px !important;
+}
+
+/* input-group 간격 조정 (붙어있던 것을 살짝 떨어뜨리기) */
+.input-group {
+    gap: 8px;
+}
+
+/* 당근마켓 색상 변수 */
+:root {
+    --carrot-color: #ff6f00;
+    --carrot-hover: #e65100;
+}
+
+
+/* 모달 스타일 */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+}
+
+.modal-overlay.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal {
+    background: white;
+    border-radius: 12px;
+    padding: 2rem;
+    max-width: 400px;
+    width: 90%;
+    text-align: center;
+    transform: translateY(-20px);
+    transition: transform 0.3s ease;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+.modal-overlay.show .modal {
+    transform: translateY(0);
+}
+
+.modal-icon {
+    width: 64px;
+    height: 64px;
+    background: #059669;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+    font-size: 2rem;
+    color: white;
+}
+
+.modal h3 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    color: #111827;
+}
+
+.modal p {
+    color: #6b7280;
+    margin-bottom: 2rem;
+    line-height: 1.5;
+}
+
+.modal-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+}

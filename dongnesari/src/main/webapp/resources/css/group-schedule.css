@@ -1,0 +1,33 @@
+.schedule-list-container {
+  max-width: 800px;
+  margin: 2rem auto;
+  padding: 1rem;
+}
+.schedule-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.schedule-list li {
+  background: #fff;
+  border-radius: 6px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+  padding: 1rem;
+  margin-bottom: 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.schedule-info {
+  display: flex;
+  flex-direction: column;
+}
+.schedule-title {
+  font-size: 1.1rem;
+  color: var(--text-color-primary);
+}
+.schedule-datetime,
+.schedule-location {
+  font-size: 0.875rem;
+  color: var(--text-color-secondary);
+}

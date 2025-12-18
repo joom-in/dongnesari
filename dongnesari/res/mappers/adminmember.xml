@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace = "adminmember">
+
+
+	<select id="getAllMember" resultType="adminVO">
+	    SELECT * FROM member ORDER BY join_at
+	</select>
+	
+	<select id="getMemberByLoginId" parameterType="String" resultType="AdminMemberVO">
+		SELECT *
+		FROM member
+		WHERE login_id = #{loginId}
+	</select>
+
+
+    <!-- 관리자전용 검색 + JOIN 해서 주소 정보도 가져오기 -->
+	<select id="getPagedMemberList" parameterType="map" resultMap="memberWithAddressMap">
+	  SELECT *
+	  FROM (
+	    SELECT
+	      m.mem_id,
+	      m.login_id,
+	      m.password,
+	      m.name,
+	      m.nickname,
+	      m.email,
+	      m.addr_id,
+	      m.join_at,
+	      a.base_addr,
+	      a.plus_addr,
+	      ROW_NUMBER() OVER (ORDER BY m.join_at DESC) AS rnum
+	    FROM member m
+	    JOIN address a ON m.addr_id = a.addr_id
+	    WHERE 1=1
+	      <if test="condition == 'full_addr' and keyword != null and keyword != ''">
+	        AND (a.base_addr || ' ' || a.plus_addr) LIKE '%' || #{keyword} || '%'
+	      </if>
+	      <if test="condition != 'full_addr' and condition != null and condition != '' and keyword != null and keyword != ''">
+	        AND ${condition} LIKE '%' || #{keyword} || '%'
+	      </if>
+	      <if test="startAt != null and startAt != ''">
+	        AND join_at &gt;= TO_DATE(#{startAt}, 'YYYY-MM-DD')
+	      </if>
+	      <if test="endAt != null and endAt != ''">
+	        AND join_at &lt;= TO_DATE(#{endAt}, 'YYYY-MM-DD') + 1
+	      </if>
+	  )
+	  WHERE rnum BETWEEN #{startRow} AND #{endRow}
+	</select>
+
+
+	<!-- 검색 조건 동일하게! -->
+	<select id="getMemberTotalCount" parameterType="map" resultType="int">
+	    SELECT COUNT(*)
+	    FROM member m
+	    JOIN address a ON m.addr_id = a.addr_id
+	    WHERE 1=1
+	    <if test="condition == 'full_addr' and keyword != null and keyword != ''">
+	      AND (a.base_addr || ' ' || a.plus_addr) LIKE '%' || #{keyword} || '%'
+	    </if>
+	    <if test="condition != 'full_addr' and condition != null and condition != '' and keyword != null and keyword != ''">
+	      AND ${condition} LIKE '%' || #{keyword} || '%'
+	    </if>
+	    <if test="startAt != null and startAt != ''">
+	      AND join_at &gt;= TO_DATE(#{startAt}, 'YYYY-MM-DD')
+	    </if>
+	    <if test="endAt != null and endAt != ''">
+	      AND join_at &lt;= TO_DATE(#{endAt}, 'YYYY-MM-DD') + 1
+	    </if>
+	</select>
+	
+	
+	<!-- MemberVO에 AddressDTO 포함시키는 resultMap -->
+	<resultMap id="memberWithAddressMap" type="com.dongnesari.comm.admin.vo.AdminMemberVO">
+		<id property="memId" column="mem_id" />
+		<result property="loginId" column="login_id" />
+		<result property="password" column="password" />
+		<result property="name" column="name" />
+		<result property="nickname" column="nickname" />
+		<result property="email" column="email" />
+		<result property="addrId" column="addr_id" />
+		<result property="joinAt" column="join_at" />
+	
+		<!-- AddressDTO에 매핑 -->
+		<association property="address"	javaType="com.dongnesari.comm.admin.dto.MemberAddressDTO">
+			<result property="baseAddr" column="base_addr" />
+			<result property="plusAddr" column="plus_addr" />
+		</association>
+	</resultMap>
+		
+	
+
+</mapper>

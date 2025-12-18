@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+    "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+    
+    <mapper namespace="reply">
+
+    <!-- 댓글 등록 -->
+    <insert id="insertReply" parameterType="replyVO">
+        INSERT INTO reply (
+            REPLY_ID, POST_ID, MEM_ID,
+            PARENT_ID, CONTENT, CREATE_AT,
+            IS_DELETE, VERSION_NOW
+        ) VALUES (
+            REPLY_SEQ.NEXTVAL, #{postId}, #{memId},
+            null, #{replyContent}, SYSDATE,
+            'N', 1
+        )
+    </insert>
+    
+    <!-- 댓글 작성/삭제 시 댓글 증감 -->
+	<update id="handleReplyCnt" parameterType="map">
+	    UPDATE post_stat
+	    SET reply_cnt = reply_cnt + 
+	        <choose>
+	            <when test="plus == true">1</when>
+	            <otherwise>-1</otherwise>
+	        </choose>
+	    WHERE post_id = #{postId}
+	    <choose>
+	        <when test="plus == false">
+	            AND reply_cnt > 0
+	        </when>
+	    </choose>
+	</update>
+    
+    <resultMap id="replyMap" type="replyVO">
+	    <result property="replyContent" column="content"/>
+	</resultMap>
+    
+    <!-- 댓글 하나 가져와보기. 보통 검사용으로 쓸 듯. -->
+    <select id="getReplyById" parameterType="int" resultMap="replyMap">
+    	SELECT *
+    	FROM reply
+    	WHERE reply_id = #{replyId}
+    </select> 
+
+    <!-- 게시글에 달린 댓글 목록 조회, 인기 댓글순 등 필터링 필요 시 동적 쿼리로 변경 -->
+    <select id="getReplyListByPostId" parameterType="int" resultType="replyDetailDTO">
+        SELECT 
+            r.REPLY_ID, r.POST_ID, r.MEM_ID,
+            r.PARENT_ID, r.CONTENT, r.CREATE_AT,
+            r.IS_DELETE, r.VERSION_NOW, m.NICKNAME
+        FROM REPLY r
+        JOIN MEMBER m ON r.MEM_ID = m.MEM_ID
+        WHERE r.POST_ID = #{postId}
+          AND r.IS_DELETE = 'N'
+        ORDER BY r.CREATE_AT DESC
+    </select>
+
+    <!-- 댓글 삭제 (Soft delete) -->
+  	<update id="deleteReplyByIdSoftly" parameterType="int">
+    	UPDATE reply
+    	SET is_delete = 'Y'
+    	WHERE reply_id = #{replyId}
+	</update>
+
+</mapper>

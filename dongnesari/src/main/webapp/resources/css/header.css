@@ -1,0 +1,246 @@
+@charset "UTF-8";
+
+/* 전체 헤더 - 화면 전체 너비 */
+header {
+    background-color: white;
+    border-bottom: 1px solid #EAEDEF;
+    font-family: 'Noto Sans KR', sans-serif;
+    
+    /* 헤더 고정을 위한 속성 */
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    z-index: 1000;
+    box-sizing: border-box;
+}
+
+/* 헤더 내부 컨테이너 - 최대 1300px로 제한하고 가운데 정렬 */
+.header-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 5px 40px;
+    max-width: 1300px;
+    margin: 0 auto;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding-top: 100px;
+}
+
+/* 로고 영역 */
+.logo {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-img {
+    width: 130px;
+    height: 68px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: bold;
+}
+
+/* 네비게이션 메뉴 */
+.nav {
+    display: flex;
+    flex: 1;
+    justify-content: center;
+    gap: 28px;
+}
+
+.nav a {
+    font-size: 16px;
+    color: #333;
+    text-decoration: none;
+    position: relative;
+    padding: 4px 6px;
+}
+
+.nav a:hover {
+    color: #ff6f0f;
+    font-weight: 500;
+}
+
+/* 로그인/프로필 */
+.login-container {
+    margin-left: 40px;
+}
+
+.login-container .login-btn {
+    padding: 6px 16px;
+    border-radius: 20px;
+    background-color: #ff6f0f;
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.login-container .login-btn:hover {
+    background-color: #e85c00;
+}
+
+.profile-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+}
+
+/* 프로필 이미지 개선 */
+.profile-img {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #f0f0f0;
+    background-color: #f8f9fa;
+    transition: all 0.2s ease;
+    /* box-shadow: 0 2px 8px rgba(0,0,0,0.1); */
+}
+
+.profile-img:hover {
+    border-color: #ff6f0f;
+    transform: scale(1.05);
+}
+
+/* 드롭다운 메뉴 - 클릭 방식 */
+.profile-dropdown {
+    position: absolute;
+    top: 50px;
+    right: 0;
+    display: none;
+    min-width: 240px;
+    background: white;
+    border: 1px solid #e1e5e9;
+    border-radius: 12px;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.1), 0 2px 6px rgba(0,0,0,0.08);
+    padding: 0;
+    z-index: 1001;
+    overflow: hidden;
+    animation: dropdownFadeIn 0.2s ease-out;
+}
+
+/* 드롭다운 애니메이션 */
+@keyframes dropdownFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 클릭했을 때 드롭다운 보이기 */
+.profile-container.active .profile-dropdown {
+    display: block;
+}
+
+/* 사용자 정보 섹션 */
+.profile-dropdown .user-info {
+    padding: 20px 20px 16px 20px;
+    /* background: linear-gradient(135deg, #ff6f0f 0%, #e85c00 100%); */
+    color: #444;
+    border-bottom: 1px solid #e1e5e9;
+    
+}
+
+.profile-dropdown .user-info strong {
+    display: block;
+    font-size: 16px;
+    font-weight: 600;
+    /* margin-bottom: 2px; */
+}
+
+.profile-dropdown .user-info span {
+    font-size: 13px;
+    opacity: 0.9;
+}
+
+/* 메뉴 아이템들 */
+.profile-dropdown .mypage,
+.profile-dropdown .logout {
+    margin: 0;
+    padding: 0;
+}
+
+.profile-dropdown .mypage a,
+.profile-dropdown .logout a {
+    display: flex;
+    align-items: center;
+    padding: 14px 20px;
+    color: #374151;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 14px;
+    transition: all 0.2s ease;
+    border-bottom: 1px solid #f3f4f6;
+}
+
+.profile-dropdown .mypage a:hover {
+    background-color: #f8f9fa;
+    color: #ff6f0f;
+    padding-left: 24px;
+}
+
+.profile-dropdown .logout a:hover {
+    background-color: #fef2f2;
+    color: #dc2626;
+    padding-left: 24px;
+}
+
+/* 아이콘 추가 */
+.profile-dropdown .mypage a::before {
+    /* content: "👤"; */
+    margin-right: 10px;
+    font-size: 16px;
+}
+
+.profile-dropdown .logout a::before {
+    /* content: "🚪"; */
+    margin-right: 10px;
+    font-size: 16px;
+}
+
+/* hr 스타일링 제거 (이미 border로 구분) */
+.profile-dropdown hr {
+    display: none;
+}
+
+/* 마지막 아이템의 border 제거 */
+.profile-dropdown .logout a {
+    border-bottom: none;
+    border-radius: 0 0 12px 12px;
+}
+
+/* 반응형 디자인 */
+@media (max-width: 768px) {
+    .profile-dropdown {
+        min-width: 200px;
+        right: -10px;
+    }
+    
+    .profile-dropdown .user-info {
+        padding: 16px;
+    }
+    
+    .profile-dropdown .mypage a,
+    .profile-dropdown .logout a {
+        padding: 12px 16px;
+        font-size: 13px;
+    }
+}

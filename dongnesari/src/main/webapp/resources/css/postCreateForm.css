@@ -1,0 +1,114 @@
+/* /resources/css/group-create-edit.css */
+
+/* 폼 전체를 감싸는 컨테이너 */
+.form-container {
+  max-width: 750px;
+  margin: 40px auto;
+  padding: 32px 40px;
+  background-color: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.07);
+}
+
+.form-container h2 {
+  font-size: 2rem;
+  font-weight: 800;
+  text-align: center;
+  margin-bottom: 32px;
+  color: #333;
+}
+
+/* 각 입력 필드 그룹 */
+.form-group {
+  margin-bottom: 24px;
+}
+
+/* 라벨 스타일 */
+.form-label {
+  display: block;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #495057;
+  margin-bottom: 8px;
+}
+
+/* 입력 필드 (input, textarea) 공통 스타일 */
+.form-control {
+  display: block;
+  width: 100%;
+  padding: 12px 16px;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.5;
+  color: #212529;
+  background-color: #fff;
+  background-clip: padding-box;
+  border: 1px solid #ced4da;
+  border-radius: 8px;
+  transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+}
+
+.form-control:focus {
+  outline: none;
+  border-color: #80bdff;
+  box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+}
+
+textarea.form-control {
+  resize: vertical; /* 세로 크기만 조절 가능 */
+}
+
+/* 파일 업로드 필드 */
+.form-control-file {
+  display: block;
+  width: 100%;
+  margin-top: 8px;
+}
+
+.form-text {
+  font-size: 0.875rem;
+  color: #6c757d;
+}
+
+/* 버튼 영역 */
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid #e9ecef;
+}
+
+/* 버튼 공통 스타일 */
+.btn-submit, .btn-cancel {
+  display: inline-block;
+  padding: 10px 24px;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-decoration: none;
+  text-align: center;
+}
+
+/* 등록 버튼 */
+.btn-submit {
+  background-color: #6b90e4;
+  color: white;
+}
+.btn-submit:hover {
+  background-color: #3f5eab;
+}
+
+/* 취소 버튼 */
+.btn-cancel {
+  background-color: #f8f9fa;
+  color: #495057;
+  border-color: #ced4da;
+}
+.btn-cancel:hover {
+  background-color: #e2e6ea;
+}

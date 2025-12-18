@@ -1,0 +1,107 @@
+/* mypage.css - 통합 레이아웃 & 스타일 수정 (프로필 원 중복 제거) */
+
+/* -------------------------------------------------
+전체 래퍼: 배경 및 중앙 정렬
+------------------------------------------------- */
+.mypage-wrapper {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  grid-gap: 40px;
+  justify-items: center;
+  background-color: #f0f2f5;
+  padding: 20px 20px;
+}
+
+/* -------------------------------------------------
+1. 상단 헤더: 로고/제목 중앙 정렬
+------------------------------------------------- */
+.mypage-header {
+  max-width: 1000px;
+  width: 100%;
+  text-align: center;
+  margin-bottom: 40px;
+}
+.mypage-header h1 {
+  font-size: 2rem;
+  margin: 0;
+  color: #333;
+}
+.mypage-header p {
+  font-size: 1rem;
+  color: #666;
+  margin-top: 8px;
+}
+
+/* -------------------------------------------------
+2. 레이아웃: 사이드바 + 메인 콘텐츠
+------------------------------------------------- */
+.mypage-layout-content {
+  display: grid;
+  grid-template-columns: 260px minmax(600px, 1fr);
+  grid-gap: 24px;
+  max-width: 1000px;
+  width: 100%;
+}
+
+/* -------------------------------------------------
+3. 사이드바 스타일
+------------------------------------------------- */
+.mypage-sidebar {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+  padding: 24px 20px;
+}
+.mypage-sidebar h2 {
+  margin-bottom: 16px;
+  font-size: 1.25rem;
+  color: #333;
+}
+.mypage-menu {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.mypage-menu li {
+  margin-bottom: 12px;
+}
+.mypage-menu .menu-item {
+  display: block;
+  padding: 8px 12px;
+  border-radius: 6px;
+  color: #555;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+.mypage-menu .menu-item:hover,
+.mypage-menu .menu-item.active {
+  background: #ffece5;
+  color: #e65500;
+}
+
+/* -------------------------------------------------
+4. 메인 콘텐츠 스타일
+------------------------------------------------- */
+.mypage-main-content {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+
+/* -------------------------------------------------
+6. 반응형
+------------------------------------------------- */
+@media (max-width: 768px) {
+  .mypage-layout-content {
+    grid-template-columns: 1fr;
+  }
+  .mypage-sidebar,
+  .mypage-main-content {
+    width: 100%;
+  }
+}

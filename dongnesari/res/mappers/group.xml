@@ -1,0 +1,345 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.dongnesari.comm.group.dao.GroupDAO">
+
+    <resultMap id="SummaryMap" type="com.dongnesari.comm.group.dto.GroupSummaryDTO">
+        <id     property="id" column="GROUP_ID"/>
+        <result property="name"        column="NAME" />
+        <result property="category"    column="CATEGORY" />
+        <result property="thumbnailPicOrder" column="THUMBNAIL_PIC_ORDER" />
+        <result property="memberCount" column="MEMBER_COUNT" />
+        <result property="postCount"   column="POST_COUNT" />
+    </resultMap>
+    
+    <resultMap id="DetailMap" type="com.dongnesari.comm.group.dto.detail.GroupDetailDTO">
+        <id     property="id"            column="GROUP_ID"/>
+        <result property="name"          column="NAME"/>
+        <result property="category"      column="CATEGORY"/>
+        <result property="description"   column="DESCRIPTION"/>
+        <result property="thumbnailPicOrder" column="THUMBNAIL_PIC_ORDER"/>
+        <result property="leaderId"      column="LEADER_ID"/>
+        <result property="joinPolicy"    column="JOIN_POLICY"/>
+        <result property="createdAt"     column="CREATED_AT"/>
+        <result property="updatedAt"     column="UPDATED_AT"/>
+        <result property="region"        column="REGION"/>
+        <result property="memberCount"   column="MEMBER_COUNT"/>
+        <result property="scheduleCount" column="SCHEDULE_COUNT"/>
+        <result property="postCount"     column="POST_COUNT"/>
+    </resultMap>
+
+    <resultMap id="MemberSummaryMap" type="com.dongnesari.comm.group.dto.summary.MemberSummaryDTO">
+        <id     property="id"           column="MEM_ID"/>
+        <result property="nickname"     column="NICKNAME"/>
+        <result property="picOrder"     column="PIC_ORDER"/>
+    </resultMap>
+
+<resultMap id="ScheduleMap" type="com.dongnesari.comm.group.vo.GroupScheduleVO">
+    <id     property="scheduleId" column="SCHEDULE_ID"/>
+    <result property="groupId"     column="GROUP_ID"/>
+    <result property="title"       column="TITLE"/>
+    <result property="startTime"   column="START_TIME"/>
+    <result property="endTime"     column="END_TIME"/>
+    <result property="location"    column="LOCATION"/>
+    <result property="capacity"    column="CAPACITY"/>
+    <result property="createdAt"   column="CREATED_AT"/>
+</resultMap>
+
+    <resultMap id="AlbumPhotoMap" type="com.dongnesari.comm.group.vo.GroupAlbumPhotoVO">
+        <id     property="photoId"     column="PHOTO_ID"/>
+        <result property="groupId"     column="GROUP_ID"/>
+        <result property="filename"    column="FILENAME"/>
+        <result property="description" column="DESCRIPTION"/>
+        <result property="uploaderId"  column="UPLOADER_ID"/>
+        <result property="uploadedAt"  column="UPLOADED_AT"/>
+    </resultMap>
+
+    <resultMap id="PostMap" type="com.dongnesari.comm.group.vo.GroupPostVO">
+        <id     property="postId"       column="POST_ID"/>
+        <result property="groupId"      column="GROUP_ID"/>
+        <result property="content"      column="CONTENT"/>
+        <result property="authorId"     column="AUTHOR_ID"/>
+        <result property="author"       column="AUTHOR_NICKNAME"/>
+        <result property="createdAt"    column="CREATED_AT"/>
+        <result property="updatedAt"    column="UPDATED_AT"/>
+        <result property="viewCount"    column="LIKE_COUNT"/>
+        <result property="commentCount" column="COMMENT_COUNT"/>
+    </resultMap>
+    
+<resultMap id="CommentMap" type="com.dongnesari.comm.group.vo.GroupCommentVO">
+  <id     property="commentId" column="COMMENT_ID"/>
+  <result property="postId"    column="POST_ID"/>
+  <result property="authorId"  column="AUTHOR_ID"/>
+  <result property="content"   column="CONTENT"/>
+  <result property="createdAt" column="CREATED_AT"
+          javaType="java.util.Date" jdbcType="TIMESTAMP"/>
+</resultMap>
+    
+
+    <!-- 그룹 생성 -->
+    <insert id="insertGroup" parameterType="com.dongnesari.comm.group.dto.GroupDTO">
+        <selectKey keyProperty="groupId" resultType="string" order="BEFORE">
+            SELECT 'grp' || GROUP_SEQ.NEXTVAL FROM dual
+        </selectKey>
+        INSERT INTO GROUPS (
+            GROUP_ID, NAME, DESCRIPTION, CATEGORY, LEADER_ID
+        ) VALUES (
+            #{groupId}, #{name}, #{description}, #{category}, #{leaderId}
+        )
+    </insert>
+
+    <!-- 썸네일 업데이트 -->
+    <update id="updateGroupThumbnail">
+    UPDATE GROUPS
+       SET THUMBNAIL_URL = #{webPath},
+           UPDATED_AT    = SYSDATE
+     WHERE GROUP_ID = #{groupId}
+</update>
+
+    <!-- 그룹 요약 조회 -->
+  <select id="selectGroupSummaries" parameterType="com.dongnesari.comm.group.dto.filter.GroupFilterDTO" resultMap="SummaryMap">
+    SELECT
+        G.GROUP_ID,
+        G.NAME,
+        G.CATEGORY,
+        P.PIC_ORDER AS THUMBNAIL_PIC_ORDER,
+        (SELECT COUNT(*) FROM GROUP_MEMBERS GM WHERE GM.GROUP_ID = G.GROUP_ID) AS MEMBER_COUNT,
+        (SELECT COUNT(*) FROM GROUP_POSTS GP WHERE GP.GROUP_ID = G.GROUP_ID) AS POST_COUNT
+    FROM
+        GROUPS G
+    LEFT JOIN
+        PIC_BUNDLE PB ON G.PIC_BUNDLE_ID = PB.PIC_BUNDLE_ID
+    LEFT JOIN
+        PICTURE P ON PB.PIC_BUNDLE_ID = P.PIC_BUNDLE_ID
+    <where>
+        <if test="category != null and category != ''">
+            AND g.CATEGORY = #{category}
+        </if>
+    </where>
+    GROUP BY
+        G.GROUP_ID, G.NAME, G.CATEGORY, P.PIC_ORDER, G.CREATED_AT
+    ORDER BY
+        G.CREATED_AT DESC
+</select>
+
+<update id="updateGroupPicBundle" parameterType="map">
+    UPDATE GROUPS
+       SET PIC_BUNDLE_ID = #{picBundleId}
+     WHERE GROUP_ID = #{groupId}
+</update>
+
+
+    <!-- 카테고리 조회 -->
+    <select id="selectAllCategories" resultType="com.dongnesari.comm.group.dto.filter.CategoryDTO">
+        SELECT CATEGORY_ID AS id, CATEGORY_NAME AS name
+          FROM GROUP_CATEGORY
+        ORDER BY CATEGORY_ID
+    </select>
+
+    <!-- 그룹 상세 조회 -->
+    <select id="selectGroupDetail" parameterType="String" resultMap="DetailMap">
+    SELECT
+        g.GROUP_ID,
+        g.NAME,
+        g.CATEGORY,
+        g.DESCRIPTION,
+        MIN(p.PIC_ORDER) AS THUMBNAIL_PIC_ORDER, -- 여러 사진 중 가장 작은 번호의 사진 하나만 대표로 가져옴
+        g.LEADER_ID,
+        g.JOIN_POLICY,
+        g.CREATED_AT,
+        g.UPDATED_AT,
+        g.REGION,
+        (SELECT COUNT(*) FROM GROUP_MEMBERS gm WHERE gm.GROUP_ID = g.GROUP_ID) AS MEMBER_COUNT,
+        (SELECT COUNT(*) FROM GROUP_SCHEDULES gs WHERE gs.GROUP_ID = g.GROUP_ID) AS SCHEDULE_COUNT,
+        (SELECT COUNT(*) FROM GROUP_POSTS gp WHERE gp.GROUP_ID = g.GROUP_ID) AS POST_COUNT
+    FROM
+        GROUPS g
+    LEFT JOIN
+        PIC_BUNDLE pb ON g.PIC_BUNDLE_ID = pb.PIC_BUNDLE_ID
+    LEFT JOIN
+        PICTURE p ON pb.PIC_BUNDLE_ID = p.PIC_BUNDLE_ID
+    WHERE
+        g.GROUP_ID = #{groupId}
+    GROUP BY
+        -- p.PIC_ORDER를 GROUP BY 절에서 제거합니다.
+        g.GROUP_ID, g.NAME, g.CATEGORY, g.DESCRIPTION,
+        g.LEADER_ID, g.JOIN_POLICY, g.CREATED_AT, g.UPDATED_AT, g.REGION
+</select>
+
+    <!--	group 멤버 추가 -->
+    <insert id="insertGroupMember">
+    INSERT INTO GROUP_MEMBERS (GROUP_ID, MEMBER_ID, ROLE, JOINED_AT)
+    VALUES (#{param1}, #{param2}, #{param3}, SYSDATE)
+</insert>
+
+    <!-- 그룹 멤버 조회 -->
+    <select id="selectMembersByGroupId" parameterType="String" resultMap="MemberSummaryMap">
+    SELECT
+        m.MEM_ID,
+        m.NICKNAME,
+        mp.PIC_ORDER  -- 멤버의 프로필 사진 pic_order를 조회합니다.
+    FROM
+        GROUP_MEMBERS gm
+    JOIN
+        MEMBER m ON gm.MEMBER_ID = m.MEM_ID
+    LEFT JOIN
+        MEM_PROFILE mp ON m.MEM_ID = mp.MEM_ID
+    WHERE
+        gm.GROUP_ID = #{groupId}
+    ORDER BY
+        gm.JOINED_AT
+</select>
+
+    <!-- 일정 조회 -->
+   <select id="selectSchedulesByGroupId" parameterType="String" resultMap="ScheduleMap">
+    SELECT
+        SCHEDULE_ID,
+        GROUP_ID,
+        TITLE,
+        START_TIME,
+        END_TIME,
+        LOCATION,
+        CAPACITY,
+        CREATED_AT
+    FROM GROUP_SCHEDULES
+    WHERE GROUP_ID = #{groupId}
+    ORDER BY START_TIME DESC
+</select>
+
+<select id="selectMembershipStatus"
+        parameterType="map"
+        resultType="string">
+  SELECT ROLE
+    FROM GROUP_MEMBERS
+   WHERE GROUP_ID = #{groupId}
+     AND MEMBER_ID = #{memberId}
+</select>
+
+    <!-- 일정 등록 -->
+    <insert id="insertSchedule" parameterType="com.dongnesari.comm.group.dto.GroupScheduleDTO">
+        <selectKey keyProperty="scheduleId" resultType="string" order="BEFORE">
+            SELECT SCH_SEQ.NEXTVAL FROM dual
+        </selectKey>
+        INSERT INTO GROUP_SCHEDULES (SCHEDULE_ID, GROUP_ID, TITLE, START_TIME, END_TIME, DESCRIPTION)
+             VALUES (#{scheduleId}, #{groupId}, #{title}, #{startTime}, #{endTime}, #{description})
+    </insert>
+
+    <!-- 일정 삭제 -->
+    <delete id="deleteSchedule" parameterType="string">
+        DELETE FROM GROUP_SCHEDULES WHERE SCHEDULE_ID = #{scheduleId}
+    </delete>
+
+    <!-- 앨범 사진 조회 -->
+    <select id="selectAlbumPhotosByGroupId" parameterType="String" resultMap="AlbumPhotoMap">
+        SELECT PHOTO_ID, GROUP_ID, FILENAME, DESCRIPTION, UPLOADER_ID, UPLOADED_AT
+          FROM GROUP_ALBUM_PHOTOS
+         WHERE GROUP_ID = #{groupId}
+         ORDER BY UPLOADED_AT DESC
+    </select>
+
+    <!-- 게시글 카테고리 조회 -->
+    <select id="selectPostCategoriesByGroupId" parameterType="String" resultType="com.dongnesari.comm.group.dto.filter.CategoryDTO">
+        SELECT CATEGORY_ID AS id, CATEGORY_NAME AS name
+          FROM GROUP_POST_CATEGORIES
+         WHERE GROUP_ID = #{groupId}
+         ORDER BY CATEGORY_ID
+    </select>
+
+    <!-- 게시글 목록 조회 -->
+<select id="selectPostsByGroupId"
+        resultType="com.dongnesari.comm.group.vo.GroupPostVO">
+  SELECT
+    P.POST_ID,
+    P.GROUP_ID,
+    P.AUTHOR_ID,
+    M.NICKNAME AS AUTHOR_NICKNAME,
+    P.CONTENT,
+    P.CREATED_AT
+  FROM GROUP_POSTS P
+  LEFT JOIN MEMBER M            <!-- 테이블명 MEMBER 로 변경 -->
+    ON P.AUTHOR_ID = M.MEM_ID
+  WHERE P.GROUP_ID = #{groupId}
+  ORDER BY P.CREATED_AT DESC
+</select>
+
+
+    <!-- 게시글 개수 조회 -->
+     <select id="countPostsByGroupId" parameterType="String" resultType="int">
+      SELECT COUNT(*)
+      FROM GROUP_POSTS
+      WHERE GROUP_ID = #{groupId}
+    </select>
+    
+    <!-- ── 모임 수정 ── -->
+<update id="updateGroup" parameterType="com.dongnesari.comm.group.dto.GroupDTO">
+  UPDATE GROUPS
+     SET NAME        = #{name},
+         DESCRIPTION = #{description},
+         CATEGORY    = #{category},
+         UPDATED_AT  = SYSDATE
+   WHERE GROUP_ID   = #{groupId}
+</update>
+
+ <insert id="insertPost" parameterType="com.dongnesari.comm.group.dto.GroupPostDTO">
+  INSERT INTO GROUP_POSTS (
+    POST_ID,
+    GROUP_ID,
+    AUTHOR_ID,
+    TITLE,         
+    CONTENT,
+    PIC_BUNDLE_ID,
+    CREATED_AT,
+    UPDATED_AT
+  ) VALUES (
+    #{postId},
+    #{groupId},
+    #{authorId},
+    #{title},      
+    #{content},
+    #{picBundleId},
+    SYSDATE,
+    SYSDATE
+  )
+  </insert>
+  
+    <!-- 게시글 수정 -->
+  <update id="updatePost" parameterType="com.dongnesari.comm.group.dto.GroupPostDTO">
+    UPDATE GROUP_POSTS
+      SET CONTENT     = #{content},
+          UPDATED_AT  = SYSDATE
+    WHERE POST_ID = #{postId}
+  </update>
+
+  <!-- 게시글 삭제 -->
+  <delete id="deletePost" parameterType="string">
+    DELETE FROM GROUP_POSTS
+     WHERE POST_ID = #{postId}
+  </delete>
+
+  <!-- 게시글 단건 조회 -->
+  <select id="selectPostById" parameterType="string" resultType="com.dongnesari.comm.group.dto.GroupPostDTO">
+    SELECT
+      POST_ID    AS postId,
+      GROUP_ID   AS groupId,
+      AUTHOR_ID  AS authorId,
+      CONTENT,
+      
+      PIC_BUNDLE_ID AS picBundleId,
+      CREATED_AT    AS createdAt,
+      UPDATED_AT    AS updatedAt,
+      TITLE       AS title
+    FROM GROUP_POSTS
+    WHERE POST_ID = #{postId}
+  </select>
+  
+<select id="selectCommentsByPostId"
+         parameterType="String"
+         resultMap="CommentMap">
+  SELECT COMMENT_ID, POST_ID, AUTHOR_ID, CONTENT, CREATED_AT
+     FROM GROUP_COMMENTS
+    WHERE POST_ID = #{postId}
+    ORDER BY CREATED_AT ASC
+ </select>
+
+
+</mapper>

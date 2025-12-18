@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" 
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace = "board_report">
+
+	<select id="selectAllCategories" resultType="reportCategoryDTO">
+        SELECT
+            CATEGORY_ID, PARENT_ID, CATEGORY_NAME
+        FROM REPORT_CATEGORY
+        ORDER BY PARENT_ID NULLS FIRST, CATEGORY_ID
+    </select>
+	
+	<select id="getReportPostByPostId" parameterType="int" resultType="reportPostVO">
+		SELECT *
+		FROM post_report
+		WHERE post_id = #{postId}
+	</select>
+
+</mapper>

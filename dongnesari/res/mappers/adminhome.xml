@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace = "home">
+
+
+	
+	<!-- 신규 가입 회원 -->
+	<select id="getTodayNewMembers" resultType="int">
+		  SELECT COUNT(*) 
+		    FROM MEMBER
+		   WHERE TRUNC(JOIN_AT) = TRUNC(SYSDATE)
+	</select>
+	
+	<!-- 회원 전체 수 구하기 -->
+	<select id="getTotalMembers" resultType="int">
+	    SELECT COUNT(*) FROM MEMBER
+	</select>
+	
+	
+	<!-- 신규 글 갯수 -->
+	<select id="getTodayNewPosts" resultType="int">
+	   SELECT COUNT(*) 
+		 FROM POST 
+		WHERE TRUNC(create_at) = TRUNC(SYSDATE)
+	</select>
+	
+	<!-- 전체 게시글(post) 수 -->
+	<select id="getTotalPosts" resultType="int">
+	    SELECT COUNT(*) FROM POST
+	</select>
+	
+	<select id="getUnreadReportedPosts" resultType="PostVO">
+	  SELECT DISTINCT
+	      p.POST_ID,
+	      p.CATEGORY_ID,
+	      p.MEM_ID,
+	      p.POST_TITLE,
+	      p.CONTENT,
+	      p.PIC_BUNDLE_ID,
+	      p.COORD_ID,
+	      p.VIDEO_LINK,
+	      p.CREATE_AT,
+	      p.POST_STAT,
+	      p.VERSION_NOW,
+	      p.DISTRICT
+	  FROM POST p
+	    JOIN POST_REPORT r ON p.POST_ID = r.POST_ID
+	  WHERE r.PROGRESS = 'UNREAD'
+	  ORDER BY p.CREATE_AT DESC
+	</select>
+	
+	
+	
+	
+	
+	
+	<!-- 오늘 인기(조회수기준)게시글 탑5 -->
+	<select id="getTodayTopPosts" resultType="PostSummaryDTO">
+	    SELECT
+		    P.POST_ID         AS postId,
+		    P.POST_TITLE      AS postTitle,
+		    M.NICKNAME        AS nickname,
+		    C.CATEGORY_NAME   AS categoryName,
+		    PS.VIEW_CNT       AS viewCount,
+		    PS.LIKE_CNT       AS likeCount,
+		    PS.REPLY_CNT      AS replyCount,
+		    TO_CHAR(P.CREATE_AT, 'YYYY-MM-DD') AS createAt
+		  FROM POST P
+		    JOIN POST_STAT PS    ON P.POST_ID = PS.POST_ID
+		    JOIN MEMBER M        ON P.MEM_ID  = M.MEM_ID
+		    JOIN GEN_CATEGORY C  ON P.CATEGORY_ID = C.CATEGORY_ID
+		  WHERE P.POST_STAT = 'ACTIVE'
+		    AND TRUNC(P.CREATE_AT) = TRUNC(SYSDATE)
+		  ORDER BY PS.VIEW_CNT DESC, P.CREATE_AT DESC
+		  FETCH FIRST 5 ROWS ONLY
+	</select>
+	
+	
+	
+	<!-- 관리자 공지사항만 조회 (카테고리명이 '관리자'인 공지) -->
+	<select id="getAdminNotices" resultType="NoticeListDTO" parameterType="int">
+        SELECT *
+		  FROM (
+		    SELECT
+		      n.notice_id AS noticeId,
+		      c.category_name AS categoryName,
+		      a.adm_name AS admName,
+		      n.notice_title AS noticeTitle,
+		      n.is_using AS isUsing,
+		      TO_CHAR(n.create_at, 'YYYY-MM-DD') AS createAt
+		    FROM NOTICE n
+		    LEFT JOIN ADMIN a ON n.adm_id = a.adm_id
+		    LEFT JOIN SPC_CATEGORY c ON n.category_id = c.category_id
+		    WHERE c.category_id = '61'
+		      AND n.is_using = 'Y'
+		    ORDER BY n.create_at DESC
+		  )
+		 WHERE ROWNUM &lt;= 3
+	</select>
+	
+	
+	
+	<!-- 게시판별 차트 -->
+	<select id="getPostCountByCategory" resultType="map">
+	  SELECT 
+	    C.category_name AS categoryName, 
+	    COUNT(P.post_id) AS postCount
+	  FROM POST P
+	  JOIN GEN_CATEGORY C ON P.category_id = C.category_id
+	  GROUP BY C.category_name
+	</select>
+	
+	
+	<!-- 카테고리별 차트 -->
+	<select id="getCategoryStats" resultType="map">
+       SELECT 
+		    c.category_name AS categoryName,
+		    COUNT(p.post_id) AS postCount
+		FROM gen_category c
+		LEFT JOIN post p ON c.category_id = p.category_id
+		WHERE c.category_id NOT IN (1, 2, 3)
+		GROUP BY c.category_name
+		ORDER BY c.category_name
+	</select>
+	
+	
+	<!-- 월별 가입자수 차트 -->
+	<select id="getMonthlyJoinStats" resultType="map">
+	  SELECT
+	    TO_CHAR(join_at, 'YYYY-MM') AS "month",
+	    COUNT(*) AS "count"
+	  FROM
+	    member
+	  WHERE
+	    join_at >= ADD_MONTHS(TRUNC(SYSDATE, 'MM'), -5)
+	  GROUP BY
+	    TO_CHAR(join_at, 'YYYY-MM')
+	  ORDER BY
+	    "month" ASC
+	</select>
+	
+	
+	<!-- 동네별 회원수 -->
+	<select id="getMemberDongStats" resultType="map">
+	   SELECT *
+		 FROM (
+		   SELECT
+		     REGEXP_SUBSTR(a.district, '[^ ]+$') AS dong_name,
+		     COUNT(*) AS count
+		   FROM
+		     member m
+		   JOIN
+		     address a ON m.addr_id = a.addr_id
+		   GROUP BY
+		     REGEXP_SUBSTR(a.district, '[^ ]+$')
+		   ORDER BY
+		     count DESC
+		 )
+		 WHERE ROWNUM &lt;= 10
+	</select>
+	
+	
+	
+</mapper>

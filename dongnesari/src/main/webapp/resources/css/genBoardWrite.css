@@ -1,0 +1,557 @@
+@charset "UTF-8";
+
+/* 전체 페이지 리셋 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', 'Malgun Gothic', sans-serif;
+    background-color: #f5f6f7;
+    line-height: 1.6;
+    color: #333;
+    padding-top: 100px !important; /* 헤더 높이만큼 패딩 */
+}
+
+/* 메인 컨테이너 */
+.container {
+    max-width: 800px;
+    margin: 20px auto;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.12), 0 1px 2px rgba(0,0,0,0.24);
+    overflow: hidden;
+}
+
+/* 페이지 제목 */
+.container h2 {
+    background: #fff;
+    padding: 20px 30px;
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+    color: #333;
+    border-bottom: 1px solid #e9ecef;
+    text-align: left;
+}
+
+/* 폼 영역 */
+#post-form {
+    padding: 30px;
+}
+
+/* 라벨 스타일 */
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+    color: #495057;
+    font-size: 14px;
+}
+
+/* 입력 필드 공통 스타일 */
+input[type="text"],
+textarea,
+select {
+    width: 100%;
+    padding: 12px 16px;
+    margin-bottom: 20px;
+    border: 1px solid #ced4da;
+    border-radius: 6px;
+    font-size: 14px;
+    color: #495057;
+    background: #fff;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* 포커스 상태 */
+input[type="text"]:focus,
+textarea:focus,
+select:focus {
+    outline: none;
+    border-color: #80bdff;
+    box-shadow: 0 0 0 3px rgba(0,123,255,0.1);
+}
+
+/* 셀렉트 박스 스타일 */
+select {
+    cursor: pointer;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='m6 8 4 4 4-4'/%3e%3c/svg%3e");
+    background-position: right 12px center;
+    background-repeat: no-repeat;
+    background-size: 16px;
+    padding-right: 40px;
+    appearance: none;
+}
+
+/* 텍스트 에리어 */
+textarea {
+    resize: vertical;
+    min-height: 150px;
+    font-family: inherit;
+    line-height: 1.6;
+}
+
+/* 이미지 첨부 영역 */
+.image-section {
+    margin-bottom: 20px;
+    padding: 20px;
+    background: #f8f9fa;
+    border: 1px solid #e9ecef;
+    border-radius: 8px;
+}
+
+.image-section h3 {
+    font-size: 14px;
+    font-weight: 600;
+    color: #495057;
+    margin-bottom: 12px;
+}
+
+/* 이미지 첨부 버튼 */
+.upload-btn {
+    background: #6c757d;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    width: auto;
+    display: inline-block;
+}
+
+.upload-btn:hover {
+    background: #5a6268;
+    transform: translateY(-1px);
+}
+
+/* 이미지 미리보기 영역 */
+#parentPreviewArea {
+    margin-top: 15px;
+    padding: 15px;
+    border: 2px dashed #dee2e6;
+    border-radius: 8px;
+    text-align: center;
+    min-height: 60px;
+    background: #fff;
+}
+
+#parentPreviewArea:empty::before {
+    content: "첨부된 이미지가 여기에 표시됩니다";
+    color: #6c757d;
+    font-size: 13px;
+}
+
+#parentPreviewArea img {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    margin: 5px;
+    border: 1px solid #dee2e6;
+    border-radius: 6px;
+    transition: transform 0.2s ease;
+}
+
+#parentPreviewArea img:hover {
+    transform: scale(1.05);
+}
+
+/* 버튼 그룹 */
+.button-group {
+    display: flex;
+    gap: 12px;
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid #e9ecef;
+}
+
+.button-group button {
+    flex: 1;
+    height: 48px;
+    padding: 12px 24px;
+    font-size: 15px;
+    font-weight: 500;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+/* 등록 버튼 */
+#writeBtn {
+    background: #007bff;
+    color: white;
+    box-shadow: 0 2px 4px rgba(0,123,255,0.2);
+}
+
+#writeBtn:hover {
+    background: #0056b3;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(0,123,255,0.3);
+}
+
+/* 취소 버튼 */
+.cancel-btn {
+    background: #6c757d !important;
+    color: white;
+}
+
+.cancel-btn:hover {
+    background: #545b62 !important;
+    transform: translateY(-1px);
+}
+
+/* 메시지 영역 */
+.msg {
+    text-align: center;
+    margin-top: 20px;
+    padding: 12px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.msg.success {
+    color: #155724;
+    background: #d4edda;
+    border: 1px solid #c3e6cb;
+}
+
+.msg.error {
+    color: #721c24;
+    background: #f8d7da;
+    border: 1px solid #f5c6cb;
+}
+
+/* 필수 필드 표시 */
+label[for="categoryId"]::after,
+label[for="postTitle"]::after,
+label[for="content"]::after {
+    content: " *";
+    color: #dc3545;
+    font-weight: bold;
+}
+
+/* 반응형 디자인 */
+@media (max-width: 768px) {
+    .container {
+        margin: 10px;
+        border-radius: 0;
+    }
+    
+    .container h2 {
+        padding: 15px 20px;
+        font-size: 16px;
+    }
+    
+    #post-form {
+        padding: 20px;
+    }
+    
+    .button-group {
+        flex-direction: column;
+        gap: 8px;
+    }
+    
+    .button-group button {
+        width: 100%;
+    }
+    
+    #parentPreviewArea img {
+        width: 80px;
+        height: 80px;
+    }
+}
+
+/* 로딩 상태 */
+.loading {
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+.loading button {
+    cursor: not-allowed;
+}
+
+/* 애니메이션 */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.container {
+    animation: fadeIn 0.3s ease-out;
+}
+
+
+/* ========== 위치 선택 관련 스타일 추가 ========== */
+
+/* 폼 필드 공통 */
+.form-field {
+    margin-bottom: 20px;
+}
+
+.form-field:last-of-type {
+    margin-bottom: 0;
+}
+
+/* 위치 선택 섹션 - 이미지 섹션과 동일한 스타일 적용 */
+.location-section {
+    margin-bottom: 20px;
+    padding: 20px;
+    background: #f8f9fa;
+    border: 1px solid #e9ecef;
+    border-radius: 8px;
+}
+
+.location-section h3 {
+    font-size: 14px;
+    font-weight: 600;
+    color: #495057;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* 위치 토글 버튼 */
+.location-toggle-btn {
+    background: #28a745;
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 6px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 500;
+    width: auto;
+}
+
+.location-toggle-btn:hover {
+    background: #218838;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(40, 167, 69, 0.3);
+}
+
+.location-toggle-btn.active {
+    background: #dc3545;
+}
+
+.location-toggle-btn.active:hover {
+    background: #c82333;
+    box-shadow: 0 4px 8px rgba(220, 53, 69, 0.3);
+}
+
+/* 선택된 위치 표시 영역 */
+.selected-location {
+    margin-top: 15px;
+    padding: 12px 16px;
+    background: #fff;
+    border: 1px solid #28a745;
+    border-radius: 6px;
+    display: none;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+}
+
+.selected-location.show {
+    display: flex;
+}
+
+.selected-location .location-icon {
+    color: #28a745;
+    font-size: 16px;
+    flex-shrink: 0;
+}
+
+.selected-location .location-text {
+    flex: 1;
+    color: #495057;
+    word-break: break-word;
+}
+
+.selected-location .remove-location {
+    background: none;
+    border: none;
+    color: #6c757d;
+    cursor: pointer;
+    padding: 4px;
+    font-size: 14px;
+    transition: color 0.2s ease;
+    flex-shrink: 0;
+}
+
+.selected-location .remove-location:hover {
+    color: #dc3545;
+}
+
+/* 지도 컨테이너 스타일 개선 */
+.map-container {
+    margin-top: 15px;
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #fff;
+    display: none;
+    transition: all 0.3s ease;
+}
+
+.map-container.show {
+    display: block;
+}
+
+/* 주소 검색 영역 */
+.address-search {
+    padding: 15px;
+    background: #f8f9fa;
+    border-bottom: 1px solid #e9ecef;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.address-search input {
+    flex: 1;
+    margin-bottom: 0;
+    padding: 10px 12px;
+    font-size: 13px;
+}
+
+.address-search button {
+    background: #007bff;
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 6px;
+    font-size: 13px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.address-search button:hover {
+    background: #0056b3;
+    transform: translateY(-1px);
+}
+
+/* 지도 영역 */
+.map-area {
+    position: relative;
+}
+
+#map {
+    width: 100%;
+    height: 350px;
+    border: none;
+}
+
+/* 지도 안내 텍스트 */
+.map-guide {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: rgba(255, 255, 255, 0.95);
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    color: #495057;
+    border: 1px solid #dee2e6;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+/* 로딩 상태 */
+.map-container.loading::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255, 255, 255, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+}
+
+/* 애니메이션 */
+.selected-location {
+    animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 반응형 디자인 - 위치 선택 관련 */
+@media (max-width: 768px) {
+    .location-section {
+        padding: 15px;
+    }
+    
+    .address-search {
+        flex-direction: column;
+        gap: 8px;
+    }
+    
+    .address-search button {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    #map {
+        height: 280px;
+    }
+    
+    .location-toggle-btn {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .selected-location .location-text {
+        font-size: 13px;
+    }
+    
+    .map-guide {
+        position: relative;
+        margin-bottom: 10px;
+        background: #e9ecef;
+        border: none;
+    }
+}
+
+/* 기존 이미지 섹션 h3에도 아이콘 스타일 적용 */
+.image-section h3 {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+

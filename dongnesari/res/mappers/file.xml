@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace = "file">
+	
+	<!-- 사진묶음 등록(pic_bundle_id 시퀀스 자동 생성) -->
+	<insert id="insertPicBundle" parameterType="picBundleDTO">
+		INSERT INTO pic_bundle (
+			pic_bundle_id,
+			create_at,
+			is_using
+		)
+		VALUES (
+			#{picBundleId},
+			SYSDATE,
+			'Y'
+		)
+	</insert>
+	
+	<!-- 사진 경로 저장 -->
+	<insert id="insertPicture" parameterType="pictureDTO">
+		<selectKey keyProperty="picOrder" resultType="int" order="BEFORE">
+			SELECT picture_seq.NEXTVAL FROM dual
+		</selectKey>
+	
+		INSERT INTO picture (
+			pic_order,
+			pic_bundle_id,
+			pic_dir
+		)
+		VALUES (
+			#{picOrder},
+			#{picBundleId},
+			#{picDir}
+		)
+	</insert>
+	
+  <!-- 6) BLOB 꺼내기 -->
+  <select id="selectPicturePrivateBlob" parameterType="int" resultType="byte[]">
+    SELECT pic_data
+    FROM picture_private
+    WHERE pic_order = #{picOrder}
+  </select>
+	
+	
+	<select id="selectPicBundleSeqNextval" resultType="Integer">
+    SELECT pic_bundle_seq.NEXTVAL FROM dual
+	</select>
+	
+	<select id="selectPicturesByBundleId" parameterType="int"   resultType="String">
+		select pic_dir
+		from picture
+		where pic_bundle_id = #{picBundleId}
+	</select>
+	
+	<insert id="insertPrivatePicture" parameterType="PicturePrivateDTO">
+		INSERT INTO PICTURE_PRIVATE (pic_order, pic_bundle_id, pic_data)
+		VALUES (#{picOrder}, #{picBundleId}, #{picData})
+	</insert>
+
+</mapper>

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="test_member_kakao">
+
+    <select id="selectMemberByKakaoId" parameterType="String" resultType="memberVO">
+        SELECT
+            TEST_ID AS memId,
+            LOGIN_ID AS loginId,
+            PASSWORD,
+            NICKNAME,
+            EMAIL,
+            AUTH_PROVIDER AS authProvider,
+            KAKAO_ID AS kakaoId,
+            JOIN_AT AS joinAt
+        FROM MEMBER_KAKAO_TEST
+        WHERE KAKAO_ID = #{kakaoId}
+    </select>
+
+ <insert id="insertKakaoMember" parameterType="memberVO">
+    <selectKey resultType="string" keyProperty="memId" order="BEFORE">
+        SELECT 'test_' || member_seq.NEXTVAL FROM dual
+    </selectKey>
+
+    INSERT INTO MEMBER_KAKAO_TEST (
+        TEST_ID,         
+        LOGIN_ID,        
+        PASSWORD,        
+        EMAIL,           
+        NICKNAME,        
+        AUTH_PROVIDER,   
+        KAKAO_ID,        
+        JOIN_AT          
+    ) VALUES (
+        #{memId},         
+        #{loginId},       
+        #{password},      
+        #{email},         
+        #{nickname},      
+        #{authProvider},  
+        #{kakaoId},       
+        SYSDATE           
+    )
+</insert>
+
+</mapper>

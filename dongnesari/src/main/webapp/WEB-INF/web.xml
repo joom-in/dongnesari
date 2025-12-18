@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns="https://jakarta.ee/xml/ns/jakartaee"
+	xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-app_5_0.xsd"
+	id="WebApp_ID" version="5.0">
+
+	<display-name>dongnesari</display-name>
+
+	<!-- 필터들 -->
+	<filter>
+		<filter-name>UriChanger</filter-name>
+		<filter-class>com.dongnesari.comm.common.filter.UriChanger</filter-class>
+	</filter>
+	<filter-mapping>
+		<filter-name>UriChanger</filter-name>
+		<url-pattern>/*</url-pattern>
+	</filter-mapping>
+
+	<filter>
+		<filter-name>SessionChecker</filter-name>
+		<filter-class>com.dongnesari.comm.common.filter.SessionChecker</filter-class>
+	</filter>
+	<filter-mapping>
+		<filter-name>SessionChecker</filter-name>
+		<url-pattern>/*</url-pattern>
+	</filter-mapping>
+
+	<!-- 웰컴 파일 -->
+	<welcome-file-list>
+		<welcome-file>index.html</welcome-file>
+		<welcome-file>index.jsp</welcome-file>
+		<welcome-file>index.htm</welcome-file>
+		<welcome-file>default.html</welcome-file>
+		<welcome-file>default.jsp</welcome-file>
+		<welcome-file>default.htm</welcome-file>
+	</welcome-file-list>
+
+	<!-- 정적 자원 매핑 -->
+	<servlet-mapping>
+		<servlet-name>default</servlet-name>
+		<url-pattern>/resources/*</url-pattern>
+	</servlet-mapping>
+
+	<!-- AdminApiController 서블릿 등록 -->
+	<servlet>
+		<servlet-name>AdminApiController</servlet-name>
+		<servlet-class>com.dongnesari.comm.admin.controller.AdminApiController</servlet-class>
+	</servlet>
+	<servlet-mapping>
+		<servlet-name>AdminApiController</servlet-name>
+		<url-pattern>/admin/api/*</url-pattern>
+	</servlet-mapping>
+
+	<!-- AdminController 서블릿 등록 -->
+	<servlet>
+		<servlet-name>AdminController</servlet-name>
+		<servlet-class>com.dongnesari.comm.admin.controller.AdminController</servlet-class>
+	</servlet>
+	<servlet-mapping>
+		<servlet-name>AdminController</servlet-name>
+		<url-pattern>/admin/*</url-pattern>
+	</servlet-mapping>
+
+</web-app>

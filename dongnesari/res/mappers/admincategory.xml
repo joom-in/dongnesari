@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace = "admincategory">
+
+	<!-- 카테고리 조회용 -->
+	<select id="getNoticeCategories" resultType="CategoryVO">
+       SELECT CATEGORY_ID, CATEGORY_NAME
+	     FROM SPC_CATEGORY
+	    WHERE SP_BRD_ID = 1
+	    ORDER BY CATEGORY_ID
+	</select>
+
+</mapper>

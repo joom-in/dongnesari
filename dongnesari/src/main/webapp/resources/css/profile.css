@@ -1,0 +1,128 @@
+/* profile.css */
+
+body {
+  font-family: 'Inter', sans-serif; /* Inter 폰트 사용 (가정) */
+  background-color: #f0f2f5; /* 전체 배경색 변경 */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh; /* 뷰포트 전체 높이 사용 */
+  margin: 0;
+  padding-top: 90px; /* 고정 헤더 높이만큼 여백 유지 */
+  box-sizing: border-box;
+}
+
+/* profile.css */
+.profile-wrapper {
+  max-width: 600px;
+  width: 90%;
+  margin: 0 auto;
+  padding: 50px 30px;
+  background: linear-gradient(135deg, #ffffff 0%, #f8f8f8 100%);
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15), 0 0 0 1px rgba(0, 0, 0, 0.05);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  z-index: 1001; /* <-- 여기를 1000보다 높은 값으로 변경! */
+}
+
+/* 배경에 은은한 패턴 추가 (선택 사항) */
+.profile-wrapper::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at top left, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+              radial-gradient(circle at bottom right, rgba(255, 255, 255, 0.1) 0%, transparent 50%);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.profile-img-circle {
+  width: 180px; /* 이미지 크기 약간 키움 */
+  height: 180px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 6px solid #FF6F0F; /* 당근색 주황색 */
+  margin-bottom: 25px;
+  /* transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out; */ /* <-- 이 줄 제거 */
+  /* box-shadow: 0 0 0 0 rgba(255, 111, 15, 0.4); */ /* <-- 이 줄 제거 */
+  position: relative;
+  z-index: 1;
+}
+
+/* 마우스 오버 시 입체 효과 (제거) */
+.profile-img-circle:hover {
+  /* transform: scale(1.05) rotateZ(2deg); */ /* <-- 이 줄 제거 */
+  /* box-shadow: 0 0 15px 5px rgba(255, 111, 15, 0.6), 0 0 0 8px rgba(255, 111, 15, 0.2); */ /* <-- 이 줄 제거 */
+  /* border-color: #E64E00; */ /* <-- 이 줄 제거 (기본 border-color 유지) */
+}
+
+.profile-nickname {
+  font-size: 2.5rem;
+  margin-bottom: 15px;
+  color: #222;
+  font-weight: 700;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.profile-bio {
+  font-size: 1.1rem;
+  color: #555;
+  line-height: 1.6;
+  margin-bottom: 40px;
+  max-width: 450px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.btn-profile-edit {
+  display: inline-block;
+  padding: 12px 30px;
+  background: linear-gradient(45deg, #28a745, #218838);
+  color: white;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  box-shadow: 0 4px 15px rgba(40, 167, 69, 0.4);
+  transition: all 0.3s ease-in-out;
+  border: none;
+  cursor: pointer;
+}
+
+.btn-profile-edit:hover {
+  background: linear-gradient(45deg, #218838, #1a732e);
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(40, 167, 69, 0.6);
+}
+
+/* 반응형 디자인 */
+@media (max-width: 768px) {
+  .profile-wrapper {
+    padding: 30px 20px;
+    margin-top: 20px;
+  }
+
+  .profile-img-circle {
+    width: 140px;
+    height: 140px;
+  }
+
+  .profile-nickname {
+    font-size: 2rem;
+  }
+
+  .profile-bio {
+    font-size: 0.95rem;
+    margin-bottom: 30px;
+  }
+
+  .btn-profile-edit {
+    display: inline-block !important;
+    text-decoration: none !important;
+  }
+}

@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace = "common">
+
+	<insert id="insertAddress" parameterType="addressVO">
+	    <selectKey resultType="int" keyProperty="addrId" order="BEFORE">
+	        SELECT address_seq.NEXTVAL FROM dual
+	    </selectKey>
+	    
+	    INSERT INTO address (addr_id, zipcode, base_addr, plus_addr, district)
+	    VALUES (#{addrId}, #{zipcode}, #{baseAddr}, #{plusAddr}, #{district})
+	</insert>
+
+	<insert id="insertCoordi" parameterType="coordinateVO">
+	    <selectKey resultType="int" keyProperty="coordId" order="BEFORE">
+	        SELECT coordinate_seq.NEXTVAL FROM dual
+	    </selectKey>  
+	    INSERT INTO coordinate (coord_id, lati, longi)
+	    VALUES (#{coordId}, #{lati}, #{longi})
+	</insert>
+	
+	<select id="getAddrById" parameterType="int" resultType="addressVO">
+		SELECT *
+		FROM address
+		WHERE addr_id = #{addrId}
+	</select>
+	
+	<select id="getCoordiById" parameterType="int" resultType="coordinateVO">
+		SELECT *
+		FROM coordinate
+		WHERE coord_id = #{coordId}
+	</select>
+	
+	<update id="updateDistrict" parameterType="addressVO">
+		UPDATE address
+		SET district = #{district}
+		WHERE addr_id = #{addrId}
+	</update>
+	
+	<select id="getNeighbor" parameterType="String" resultType="NeighborVO">
+		SELECT *
+		FROM mem_neighbor
+		WHERE mem_id = #{memId}
+	</select>
+	
+	<insert id="insertNeighbor" parameterType="neighborVO">
+		INSERT INTO mem_neighbor (mem_id, neighborjson)
+		VALUES (#{memId}, #{neighborJson})
+	</insert>
+	
+	<select id="getPictureListByPicBundleId" parameterType="int" resultType="pictureVO">
+		SELECT *
+		FROM PICTURE
+		WHERE pic_bundle_id = #{picBundleId}
+	</select>
+	
+</mapper>

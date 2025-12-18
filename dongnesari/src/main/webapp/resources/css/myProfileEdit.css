@@ -1,0 +1,183 @@
+/* 4. 프로필 수정 폼 */
+.profile-edit-form {
+  background: #fff;
+  border-radius: var(--radius);
+  box-shadow: 0 4px 16px var(--shadow);
+  padding: 40px;
+  max-width: 100%;
+  width: 600px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+}
+.profile-edit-form h3 {
+  font-size: 1.8rem;
+  color: var(--orange);
+  text-align: center;
+  margin-bottom: 30px; /* 제목 아래 여백 추가 */
+}
+
+/* 프로필 사진 래퍼 및 버튼 그룹 (HTML 변경에 따른 조정) */
+.profile-pic-wrapper {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  border: 3px solid var(--orange);
+  border-radius: 50%;
+  overflow: hidden;
+  margin: 0 auto 20px; /* 아래 여백 추가 */
+  cursor: pointer;
+}
+.profile-pic-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.pic-hover-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.4);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.2s;
+  font-size: 0.875rem;
+  text-align: center;
+  padding: 10px;
+}
+.profile-pic-wrapper:hover .pic-hover-overlay {
+  opacity: 1;
+}
+
+/* "기본 이미지로 변경" 버튼 컨테이너 */
+.profile-pic-buttons {
+    margin-bottom: 30px; /* 아래 여백 추가 */
+}
+
+/* 기본 버튼 스타일 (Bootstrap 유사) */
+/* 기본 버튼 스타일 */
+.btn {
+  padding: 12px 20px; /* 모든 버튼의 기본 패딩을 통일하여 높이 맞추기 */
+  border: 1px solid transparent;
+  border-radius: 8px; /* 더 둥근 모서리 적용 */
+  font-size: 1rem; /* 폰트 크기 통일 */
+  font-weight: 700; /* 폰트 굵기 통일 (수정 완료와 취소 모두 굵게) */
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  text-decoration: none;
+  display: inline-block;
+  text-align: center;
+  /* min-width는 개별 버튼 클래스에서 설정 */
+}
+
+/* 주요 버튼 (수정 완료) - btn-primary */
+.btn-primary {
+  background-color: var(--orange);
+  border-color: var(--orange);
+  color: #fff;
+  box-shadow: 0 4px 8px rgba(255, 120, 0, 0.3);
+  min-width: 140px; /* "수정 완료" 버튼의 최소 너비 강조 */
+}
+.btn-primary:hover {
+  background-color: var(--orange-dark);
+  border-color: var(--orange-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(255, 120, 0, 0.4);
+}
+/* 보조 버튼 (취소) - btn-secondary */
+.btn-secondary {
+  background-color: var(--gray-light);
+  border-color: var(--gray-light);
+  color: var(--gray-dark);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  min-width: 30px; /* "취소" 버튼의 최소 너비 설정 (더 작게) */
+}
+.btn-secondary:hover {
+  background-color: var(--gray);
+  border-color: var(--gray);
+  color: #fff;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+}
+
+
+/* 입력 그룹 (닉네임, 이메일, 주소 검색 버튼) */
+.input-group {
+  display: flex;
+  align-items: stretch; /* 버튼과 인풋의 높이를 맞춤 */
+  width: 100%;
+}
+.input-group > .form-control {
+  flex: 1 1 auto; /* 남은 공간을 채움 */
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+  margin-right: -1px; /* 버튼과의 경계선 중복 제거 */
+}
+.input-group > .btn {
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+  white-space: nowrap; /* 버튼 텍스트 줄바꿈 방지 */
+}
+
+/* 폼 그룹 일반 스타일 (입력 필드, 라벨 등) */
+.mb-3, .mb-4 { /* Bootstrap mb-3, mb-4 클래스에 대한 직접 스타일링 */
+    margin-bottom: 1rem !important; /* 16px */
+}
+.mb-4 {
+    margin-bottom: 1.5rem !important; /* 24px */
+}
+.form-label {
+  font-weight: 600;
+  color: var(--gray-dark);
+  display: block; /* 라벨이 한 줄 전체 차지하도록 */
+  margin-bottom: 0.5rem; /* 라벨 아래 여백 */
+}
+.form-control {
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 1rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.form-control:focus {
+  outline: none;
+  border-color: var(--orange);
+  box-shadow: 0 0 0 3px rgba(255, 120, 0, 0.2);
+}
+textarea.form-control {
+  resize: vertical; /* 세로 크기 조절 가능 */
+}
+
+/* 폼 텍스트 (피드백 메시지) */
+.form-text {
+    font-size: 0.875em; /* 텍스트 크기 작게 */
+    color: var(--gray); /* 연한 색상 */
+    margin-top: 0.25rem; /* 위 여백 */
+}
+
+
+/* 최종 버튼 영역 (D-flex utilities) */
+.d-flex {
+  display: flex !important;
+}
+.justify-content-end {
+  justify-content: flex-end !important; /* 버튼을 오른쪽 끝으로 정렬 */
+}
+.me-2 {
+  margin-right: 0.5rem !important; /* Bootstrap의 margin-right 2 단위 */
+}
+
+/* 여기서는 버튼 순서가 HTML에서 이미 바뀌었으므로 CSS로 순서를 바꾸는 flex-direction: row-reverse; 같은 것은 적용하지 않습니다. */
+/* 단순히 시각적인 디자인과 정렬에 집중합니다. */
+
+/* 버튼 자체의 너비를 유연하게 조절하지만, 가독성 있게 */
+.d-flex button,
+.d-flex a.btn {
+    min-width: 100px; /* 버튼의 최소 너비 설정 */
+    font-size: 1rem; /* 버튼 텍스트 크기 */
+    padding: 10px 20px; /* 버튼 패딩 조정 */
+    border-radius: 8px; /* 더 둥근 모서리 */
+}

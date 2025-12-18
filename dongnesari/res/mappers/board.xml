@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" 
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace = "board">
+
+	<select id="getBoardInfoById" parameterType="int" resultType="generalBoardDTO">
+		SELECT *
+		FROM general_board
+		WHERE board_id = #{boardId}
+	</select>
+	
+	<select id="getBoardInfoByName" parameterType="String" resultType="generalBoardDTO">
+		SELECT *
+		FROM general_board
+		WHERE board_name = #{boardName}
+	</select>
+
+	<select id="getBoardInfoByCategoryId" parameterType="int" resultType="generalBoardDTO">
+		SELECT distinct gb.board_id, gb.board_name
+		FROM gen_category gc
+		JOIN general_board gb on gc.board_id = gb.board_id
+		WHERE gc.category_id = #{categoryId}
+	</select>
+	
+	<select id="getCategoriesByBoardId" parameterType="int" resultType="genCategoryVO">
+		SELECT *
+		FROM gen_category
+		WHERE board_id = #{boardId}
+	</select>
+	
+	<select id="getPostListBySearchDTO" parameterType="postSearchDTO" resultType="postLabelDTO">
+		SELECT p.*,p.district, gc.category_name, m.nickname, ps.view_cnt, ps.like_cnt, ps.reply_cnt
+		FROM post p
+		JOIN gen_category gc ON p.category_id = gc.category_id
+		JOIN member m ON p.mem_id = m.mem_id
+		JOIN post_stat ps ON p.post_id = ps.post_id
+		
+	    WHERE p.category_id IN
+	    <foreach collection="categoryIds" item="cid" separator="," open="(" close=")">
+	        #{cid}
+	    </foreach>
+	    
+	    <!-- ✅ 주변 동네만 보기 -->
+	    <if test="neighborOnly == true and neighbor != null and neighbor.size > 0">
+	        AND p.district IN
+	        <foreach collection="neighbor" item="d" separator="," open="(" close=")">
+	            #{d}
+	        </foreach>
+	    </if>
+	    
+	    AND p.post_stat in ('ACTIVE', 'HIDE')
+	    
+		<if test="keyword != null and keyword != '' and type != null and type != ''">
+		    <choose>
+		        <when test="type == 'title'">
+		            AND p.post_title LIKE '%' || #{keyword} || '%'
+		        </when>
+		        <when test="type == 'content'">
+		            AND p.content LIKE '%' || #{keyword} || '%'
+		        </when>
+		        <when test="type == 'writer'">
+		            AND m.nickname LIKE '%' || #{keyword} || '%'
+		        </when>
+		        <when test="type == 'all'">
+		            AND (
+		                p.post_title LIKE '%' || #{keyword} || '%'
+		                OR p.content LIKE '%' || #{keyword} || '%'
+		                OR m.nickname LIKE '%' || #{keyword} || '%'
+		            )
+		        </when>
+		    </choose>
+		</if>
+
+	    ORDER BY p.create_at DESC
+	    OFFSET #{offset} ROWS FETCH NEXT #{limit} ROWS ONLY
+	</select>
+	
+	<!-- 페이지네이션 위한 카운트 -->
+	<select id="countPostBySearchDTO" parameterType="postSearchDTO" resultType="int">
+	    SELECT COUNT(*)
+	    FROM post p
+	    JOIN gen_category gc ON p.category_id = gc.category_id
+	    JOIN member m ON p.mem_id = m.mem_id
+	    JOIN post_stat ps ON p.post_id = ps.post_id
+	    WHERE p.category_id IN
+	    <foreach collection="categoryIds" item="cid" separator="," open="(" close=")">
+	        #{cid}
+	    </foreach>
+	    
+	    <!-- ✅ 주변 동네만 보기 -->
+	    <if test="neighborOnly == true and neighbor != null and neighbor.size > 0">
+	        AND p.district IN
+	        <foreach collection="neighbor" item="d" separator="," open="(" close=")">
+	            #{d}
+	        </foreach>
+	    </if>
+	    
+	    AND p.post_stat in ('ACTIVE', 'HIDE')
+	    
+	    <if test="keyword != null and keyword != '' and type != null and type != ''">
+	        <choose>
+	            <when test="type == 'title'">
+	                AND p.post_title LIKE '%' || #{keyword} || '%'
+	            </when>
+	            <when test="type == 'content'">
+	                AND p.content LIKE '%' || #{keyword} || '%'
+	            </when>
+	            <when test="type == 'writer'">
+	                AND m.nickname LIKE '%' || #{keyword} || '%'
+	            </when>
+	            <when test="type == 'all'">
+	                AND (
+	                    p.post_title LIKE '%' || #{keyword} || '%'
+	                    OR p.content LIKE '%' || #{keyword} || '%'
+	                    OR m.nickname LIKE '%' || #{keyword} || '%'
+	                )
+	            </when>
+	        </choose>
+	    </if>
+	</select>
+	
+	<select id="getReportPostListBySearchDTO" parameterType="postSearchDTO" resultType="ReportPostLabelDTO">
+		SELECT p.*, gc.category_name, m.nickname, ps.view_cnt, ps.like_cnt, ps.reply_cnt, pr.progress
+		FROM post p
+		JOIN gen_category gc ON p.category_id = gc.category_id
+		JOIN member m ON p.mem_id = m.mem_id
+		JOIN post_stat ps ON p.post_id = ps.post_id
+		JOIN post_report pr ON p.post_id = pr.post_id
+		
+	    WHERE p.category_id IN
+	    <foreach collection="categoryIds" item="cid" separator="," open="(" close=")">
+	        #{cid}
+	    </foreach>
+	    AND p.post_stat in ('ACTIVE', 'HIDE')
+	    
+		<if test="keyword != null and keyword != '' and type != null and type != ''">
+		    <choose>
+		        <when test="type == 'title'">
+		            AND p.post_title LIKE '%' || #{keyword} || '%'
+		        </when>
+		        <when test="type == 'content'">
+		            AND p.content LIKE '%' || #{keyword} || '%'
+		        </when>
+		        <when test="type == 'writer'">
+		            AND m.nickname LIKE '%' || #{keyword} || '%'
+		        </when>
+		        <when test="type == 'all'">
+		            AND (
+		                p.post_title LIKE '%' || #{keyword} || '%'
+		                OR p.content LIKE '%' || #{keyword} || '%'
+		                OR m.nickname LIKE '%' || #{keyword} || '%'
+		            )
+		        </when>
+		    </choose>
+		</if>
+
+	    ORDER BY p.create_at DESC
+	    OFFSET #{offset} ROWS FETCH NEXT #{limit} ROWS ONLY
+	</select>
+	
+</mapper>

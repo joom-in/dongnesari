@@ -1,0 +1,152 @@
+@charset "UTF-8";
+ /* 푸터 스타일 */
+    footer {
+      width: 100%;	
+      background-color: #f8f9fa;
+      border-top: 1px solid #e9ecef;
+      padding: 50px 0 30px;
+      margin-top: 80px;
+    }
+
+    .footer-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .footer-content {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+
+    .footer-section h3 {
+      font-size: 18px;
+      font-weight: 700;
+      color: #212121;
+      margin-bottom: 20px;
+    }
+
+    .footer-section p,
+    .footer-section li {
+      color: #666;
+      font-size: 14px;
+      line-height: 1.6;
+      margin-bottom: 8px;
+    }
+
+    .footer-section ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .footer-section ul li {
+      margin-bottom: 12px;
+    }
+
+    .footer-section ul li a {
+      color: #666;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-section ul li a:hover {
+      color: #ff6f00;
+    }
+
+    .company-info .logo-footer {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .company-info .logo-footer img {
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+    }
+
+    .company-info .logo-footer span {
+      font-size: 20px;
+      font-weight: 700;
+      color: #212121;
+    }
+
+    .company-info .logo-footer .blue { color: #2196F3; }
+    .company-info .logo-footer .green { color: #4CAF50; }
+
+    .social-links {
+      display: flex;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .social-links a {
+      width: 40px;
+      height: 40px;
+      background-color: #e9ecef;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      color: #666;
+      transition: all 0.2s;
+    }
+
+    .social-links a:hover {
+      background-color: #ff6f00;
+      color: white;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid #e9ecef;
+      padding-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .footer-bottom p {
+      color: #999;
+      font-size: 13px;
+      margin: 0;
+    }
+
+    .footer-bottom .footer-links {
+      display: flex;
+      gap: 20px;
+    }
+
+    .footer-bottom .footer-links a {
+      color: #999;
+      text-decoration: none;
+      font-size: 13px;
+      transition: color 0.2s;
+    }
+
+    .footer-bottom .footer-links a:hover {
+      color: #ff6f00;
+    }
+
+    /* 반응형 */
+    @media (max-width: 768px) {
+      .footer-content {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+      
+      .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+      }
+      
+      .footer-bottom .footer-links {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+}
